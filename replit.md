@@ -48,6 +48,15 @@ Every package extends `tsconfig.base.json` which sets `composite: true`. The roo
 - `pnpm run build` — runs `typecheck` first, then recursively runs `build` in all packages that define it
 - `pnpm run typecheck` — runs `tsc --build --emitDeclarationOnly` using project references
 
+## Application: Fake News Detector AI
+
+A full-stack intelligent fake news detection system with:
+- **NLP-based classifier** using natural.js (TF-IDF + Naive Bayes heuristics)
+- **Frontend**: React + Vite at `artifacts/fake-news-detector/` (served at `/`)
+- **Backend**: Express API at `artifacts/api-server/` with routes: `/api/analyze`, `/api/analyze-csv`, `/api/history`, `/api/stats`
+- **Database**: PostgreSQL table `analyses` storing all detection results
+- **Features**: Single article analysis, CSV dataset upload/analysis, history, stats dashboard
+
 ## Packages
 
 ### `artifacts/api-server` (`@workspace/api-server`)

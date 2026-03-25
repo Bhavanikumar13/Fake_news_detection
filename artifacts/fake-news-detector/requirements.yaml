@@ -1,0 +1,14 @@
+packages:
+  "framer-motion": "For page transitions, smooth reveals, and interactive animations"
+  "recharts": "For rendering data visualization charts (Pie charts for distribution, Bar charts for word frequency)"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility function to efficiently merge Tailwind CSS classes"
+
+images:
+  - path: "artifacts/fake-news-detector/public/images/hero-bg.png"
+    description: "Dark moody abstract background representing digital information, data nodes, and news typography fading into deep shadows, with subtle cyan and crimson accents."
+    aspect_ratio: "16:9"
+
+notes:
+  - Assuming @workspace/api-client-react is available for imports as specified.
+  - The API uses relative paths (/api/...) and expects JSON for single analysis and JSON with CSV string for batch analysis.

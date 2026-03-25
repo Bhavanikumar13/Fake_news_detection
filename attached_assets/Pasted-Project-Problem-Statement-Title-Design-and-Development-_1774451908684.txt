@@ -1,0 +1,105 @@
+Project Problem Statement
+📰 Title
+
+Design and Development of an Intelligent Fake News Detection System with Interactive User Interface
+
+📌 Background
+
+With the rapid growth of social media and digital platforms, misinformation and fake news have become a serious global issue. Fake news can influence public opinion, create panic, and even impact elections and societal harmony.
+
+Traditional methods of detecting fake news are manual, slow, and not scalable. Therefore, there is a need for an automated, intelligent system that can quickly analyze and classify news articles as real or fake using Machine Learning techniques.
+
+🎯 Objective
+
+The goal of this project is to develop a Machine Learning-based system that can:
+
+Detect whether a news article is Fake or Real
+Provide confidence score (accuracy probability)
+Display key factors influencing the prediction
+Offer a user-friendly and visually appealing interface
+🧠 System Overview
+
+The system will:
+
+Take news input (text or CSV upload)
+Process the text using Natural Language Processing (NLP)
+Apply a Machine Learning model for classification
+Display results through an interactive UI dashboard
+⚙️ Functional Requirements
+🔹 Input
+User enters:
+News headline
+Full article text
+OR uploads CSV dataset
+🔹 Processing
+Text preprocessing:
+Tokenization
+Stopword removal
+Stemming / Lemmatization
+Feature extraction:
+TF-IDF / Count Vectorizer
+🔹 Model
+Train ML models such as:
+Logistic Regression
+Naive Bayes
+Support Vector Machine (SVM)
+🔹 Output
+Prediction:
+✅ Real News
+❌ Fake News
+Confidence Score (e.g., 92%)
+Highlight important words influencing result
+📊 Non-Functional Requirements
+Fast response time
+Scalable for large datasets
+Clean and intuitive UI
+Accurate predictions (>85%)
+🖥️ Beautiful UI Design (Frontend Concept)
+🌟 Home Page
+Attractive header:
+👉 “Fake News Detector AI”
+Background with news/media theme
+Buttons:
+“Check News”
+“Upload Dataset”
+🧾 News Input Page
+Text box for:
+Headline
+Article
+“Analyze” button
+📊 Result Page
+
+Show results like:
+
+🟢 REAL NEWS (92% Confidence)
+🔴 FAKE NEWS (88% Confidence)
+Extra UI Features:
+Highlight suspicious words
+Progress bar for confidence
+Emoji indicators
+Graph visualization
+📂 Upload Page
+Upload CSV
+Show:
+Total records
+Fake vs Real distribution (pie chart)
+🎨 UI Technologies (Recommended)
+Frontend:
+HTML, CSS, JavaScript
+Bootstrap / Tailwind CSS
+React (optional for advanced UI)
+Backend:
+Django (best for you 👍)
+Flask (alternative)
+🤖 ML Technologies
+Python
+Scikit-learn
+Pandas, NumPy
+NLP:
+NLTK / spaCy
+📈 Advanced Features (for higher marks 🚀)
+🔍 Fake news explanation (why fake?)
+🌐 Live news API integration
+📊 Dashboard analytics
+🧠 Deep Learning (LSTM / BERT)
+🌍 Multilingual support
