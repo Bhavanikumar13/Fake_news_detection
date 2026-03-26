@@ -19,7 +19,7 @@ export default function Home() {
 
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 24 } }
+    show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 300, damping: 24 } }
   };
 
   return (
@@ -110,7 +110,7 @@ export default function Home() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {historyData?.items.map((item) => {
+          {historyData?.items?.map((item) => {
             const isFake = item.label === "FAKE";
             return (
               <Link key={item.id} href={`/analyze`} className="group block">

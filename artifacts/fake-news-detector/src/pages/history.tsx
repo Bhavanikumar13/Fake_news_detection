@@ -10,12 +10,12 @@ export default function History() {
   const [filter, setFilter] = useState<"ALL" | "FAKE" | "REAL">("ALL");
   const [search, setSearch] = useState("");
 
-  const filteredItems = data?.items.filter(item => {
+  const filteredItems = (data?.items || []).filter(item => {
     if (filter !== "ALL" && item.label !== filter) return false;
     if (search && !item.headline?.toLowerCase().includes(search.toLowerCase()) && 
         !item.articleText.toLowerCase().includes(search.toLowerCase())) return false;
     return true;
-  }) || [];
+  });
 
   return (
     <Layout>

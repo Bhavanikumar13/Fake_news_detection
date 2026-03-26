@@ -26,6 +26,7 @@ router.post("/analyze", async (req, res) => {
       label: result.label,
       confidence: result.confidence,
       topWords: JSON.stringify(result.topWords),
+      analyzedAt: new Date().toISOString(), // Set explicitly to avoid issues with database defaults in returning()
     })
     .returning();
 
@@ -36,7 +37,7 @@ router.post("/analyze", async (req, res) => {
     headline: headline || null,
     articleText: articleText.substring(0, 500),
     topWords: result.topWords,
-    analyzedAt: saved.analyzedAt.toISOString(),
+    analyzedAt: new Date(saved.analyzedAt).toISOString(),
   });
 });
 
@@ -152,7 +153,7 @@ router.get("/history", async (req, res) => {
     .limit(limit);
 
   const [countRow] = await db
-    .select({ count: sql<number>`count(*)::int` })
+    .select({ count: sql<number>`count(*)` })
     .from(analysesTable);
 
   return res.json({
@@ -163,7 +164,7 @@ router.get("/history", async (req, res) => {
       headline: r.headline,
       articleText: r.articleText.substring(0, 200),
       topWords: JSON.parse(r.topWords),
-      analyzedAt: r.analyzedAt.toISOString(),
+      analyzedAt: new Date(r.analyzedAt).toISOString(),
     })),
     total: countRow.count,
   });

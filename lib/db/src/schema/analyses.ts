@@ -1,15 +1,16 @@
-import { pgTable, serial, text, real, integer, timestamp } from "drizzle-orm/pg-core";
+import { sqliteTable, integer, text, real } from "drizzle-orm/sqlite-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod/v4";
+import { sql } from "drizzle-orm";
 
-export const analysesTable = pgTable("analyses", {
-  id: serial("id").primaryKey(),
+export const analysesTable = sqliteTable("analyses", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
   headline: text("headline"),
   articleText: text("article_text").notNull(),
   label: text("label").notNull(),
   confidence: real("confidence").notNull(),
   topWords: text("top_words").notNull(),
-  analyzedAt: timestamp("analyzed_at").defaultNow().notNull(),
+  analyzedAt: text("analyzed_at").default(sql`(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))`).notNull(),
 });
 
 export const insertAnalysisSchema = createInsertSchema(analysesTable).omit({ id: true, analyzedAt: true });
